@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Điều chỉnh độ sáng</title>
+        <style>
+            body{
+                text-align: center;
+                padding-top: 100px; 
+                transition: 0.3s; 
+            }
+            #chu{
+                color: #dba36e;
+            }
+        </style>
+    </head>
+
+    <body>   
+        <h1 id="chu">Mức độ sáng: 100%</h1>
+        <button id="tang">Tăng</button>
+        <button id="giam">Giảm</button>
+
+        <script>
+            let doSang = 100;
+            let nutTang = document.getElementById("tang");
+            let nutGiam = document.getElementById("giam");
+            let dongChu = document.getElementById("chu");
+
+            nutTang.onclick = function () {
+                if (doSang < 100) {
+                    doSang = doSang + 20;
+                    document.body.style.backgroundColor = "hsl(0,0%," + doSang + "%)";
+                    dongChu.innerText = "Mức độ sáng: " + doSang + "%";
+                }
+            };
+
+            nutGiam.onclick = function () {
+                if (doSang > 0) {
+                    doSang = doSang - 20;
+                    document.body.style.backgroundColor = "hsl(0,0%," + doSang + "%)";
+                    dongChu.innerText = "Mức độ sáng: " + doSang + "%";
+                }
+            };
+        </script>
+    </body>
+
+</html>  
